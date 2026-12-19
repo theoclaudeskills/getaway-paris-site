@@ -1,0 +1,11 @@
+Getaway Paris - sound effects (all CC0 / public domain, no attribution required)
+- Kenney (kenney.nl): Impact Sounds, Casino Audio, Interface Sounds, Music Jingles
+- The Motion Monkey: Free Retro Arcade Sounds Pack (engine, skid, helicopter, rev)
+- Ben Burnes (Abstraction): Micro Pack - Organic Wooshes
+- "100 CC0 SFX", "80 CC0 RPG SFX", "30 CC0 SFX loops" collections (OpenGameArt)
+Collected via github.com/lavenderdotpet/CC0-Public-Domain-Sounds
+
+Added in v19 (all CC0, from github.com/lavenderdotpet/CC0-Public-Domain-Sounds):
+- escape.mp3: Kenney "Music Jingles" (Sax jingle 07), CC0
+- vault.mp3, clunk.mp3: Kenney "Impact Sounds" (impactMetal_heavy_002, impactPlate_heavy_001), CC0
+- coin1-4.mp3: "80 CC0 RPG SFX" (item_coins_01-04), CC0
