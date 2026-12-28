@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Getaway Paris: free arcade police chase in your browser</title>
 <meta name="description" content="Rob banks, drift through a neon Paris and lose up to 5 stars of police. Free arcade car chase game, playable in your browser on phone and computer. Out 8 January 2027.">
-<meta name="theme-color" content="#14161b">
+<meta name="theme-color" content="#0f1015">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Getaway Paris">
 <meta property="og:description" content="Rob banks, drift through a neon Paris and lose the cops. Free in your browser.">
@@ -14,88 +14,292 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<script>document.documentElement.classList.add('js');</script>
 <style>
+:root{--bg:#0f1015;--panel:#181a22;--line:#2a2d38;--txt:#f3f3f6;--muted:#a9adb9;--pink:#ff4d6d;--pink2:#ff7a93;--gold:#ffd166;--blue:#4cc9f0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#14161b;color:#f2f2f5;line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-weight:800;letter-spacing:.5px}
-.logo span{color:#ff4d6d}
-.lang{background:none;border:1px solid #444a57;color:#f2f2f5;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
-.hero{position:relative;border-radius:16px;overflow:hidden;margin-top:8px}
-.hero img{display:block;width:100%;height:auto}
-.cta{text-align:center;padding:28px 0 8px}
-.cta h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin-bottom:10px}
-.cta p{color:#b9bcc6;font-size:18px;max-width:640px;margin:0 auto 22px}
-.btn{display:inline-block;background:#ff4d6d;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px 36px;border-radius:12px}
-.btn:hover{background:#ff6b85}
-.date{margin-top:14px;color:#ffd166;font-weight:600}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:40px 0}
-.shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:40px}
-.feat div{background:#1d2028;border-radius:12px;padding:18px}
-.feat h3{font-size:17px;margin-bottom:6px}
-.feat p{color:#b9bcc6;font-size:15px}
-.keys{background:#1d2028;border-radius:12px;padding:18px;margin-bottom:40px;color:#b9bcc6;font-size:15px}
-.keys b{color:#f2f2f5}
-footer{border-top:1px solid #2a2e38;padding:22px 0 40px;color:#8b8f9a;font-size:14px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-[data-fr]{}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(15,16,21,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:900;letter-spacing:.5px;text-decoration:none;font-size:18px}
+.logo span{color:var(--pink)}
+.top-actions{display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid #454a58;color:var(--txt);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{background:var(--pink2);transform:translateY(-2px)}
+.btn-sm{padding:8px 16px;font-size:14px}
+.btn-lg{padding:18px 40px;font-size:20px;box-shadow:0 10px 40px rgba(255,77,109,.45)}
+.btn-ghost{background:transparent;border:1px solid #555b6b;color:var(--txt);box-shadow:none}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}70%{box-shadow:0 0 0 18px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,21,.35) 0%,rgba(15,16,21,.2) 40%,rgba(15,16,21,.92) 85%,var(--bg) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;padding:120px 0 56px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.4);color:var(--gold);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(40px,8vw,84px);line-height:1;font-weight:900;letter-spacing:-1px;text-transform:uppercase;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 30px rgba(255,77,109,.5)}
+.lead{font-size:clamp(17px,2.2vw,21px);color:#d7d9e0;max-width:620px;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stars{color:var(--gold);font-size:22px;letter-spacing:4px;margin-bottom:10px}
+
+/* countdown */
+.count{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;align-items:center}
+.count .lbl{color:var(--muted);font-size:14px;margin-right:6px;width:100%}
+.cbox{background:rgba(24,26,34,.8);border:1px solid var(--line);border-radius:12px;padding:10px 0;min-width:72px;text-align:center}
+.cbox b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.cbox small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:20px 0 80px}
+.stat{background:var(--panel);padding:22px 10px;text-align:center}
+.stat b{display:block;font-size:30px;font-weight:900;color:var(--pink)}
+.stat span{color:var(--muted);font-size:14px}
+
+section{margin-bottom:90px}
+.kicker{color:var(--pink);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:13px;margin-bottom:8px}
+h2{font-size:clamp(28px,4.5vw,44px);line-height:1.1;font-weight:900;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin-bottom:32px}
+
+/* video block */
+.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vid video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,77,109,.5)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,77,109,.14);color:var(--pink);font-weight:900;font-size:20px;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+
+/* gallery */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.shots figure{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.shots figure:hover img{transform:scale(1.05)}
+
+/* keys */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.key{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+kbd{font-family:inherit;font-weight:800;font-size:13px;background:#262934;border:1px solid #3a3e4c;border-bottom-width:3px;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.key span{color:var(--muted);font-size:15px}
+
+/* final cta */
+.final{position:relative;text-align:center;border-radius:24px;overflow:hidden;padding:70px 20px;border:1px solid var(--line);background:radial-gradient(circle at 20% 0%,rgba(255,77,109,.35),transparent 55%),radial-gradient(circle at 90% 100%,rgba(76,201,240,.25),transparent 50%),var(--panel)}
+.final h2{margin-bottom:10px}
+.final p{color:#d7d9e0;font-size:18px;margin-bottom:26px}
+.share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.share a,.share button{font-size:14px;padding:10px 16px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:#8b8f9a;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.pulse,.dot{animation:none}html{scroll-behavior:auto}}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats .stat:last-child{grid-column:span 2}
+  .btn-lg{width:100%;justify-content:center}
+  .cta-row .btn-ghost{width:100%;justify-content:center}
+  .top .btn-sm{display:none}
+  .cbox{min-width:64px;flex:1}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">GETAWAY <span>PARIS</span></div>
-    <button class="lang" id="lang" aria-label="Changer de langue">Français</button>
-  </header>
 
-  <div class="hero"><img src="assets/cover.jpg" alt="Getaway Paris: a getaway car chased by police and a helicopter at night in Paris" width="1600" height="900"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#">GETAWAY <span>PARIS</span></a>
+    <div class="top-actions">
+      <button class="lang" id="lang" aria-label="Changer de langue">FR</button>
+      <a class="btn btn-sm" href="play/" data-en="Play free" data-fr="Jouer">Play free</a>
+    </div>
+  </div>
+</header>
 
-  <section class="cta">
-    <h1 data-en="Rob the bank. Lose the cops." data-fr="Braque la banque. Sème la police.">Rob the bank. Lose the cops.</h1>
-    <p data-en="A free arcade car chase through a neon Paris. Play now in your browser, on phone or computer. No download." data-fr="Une course-poursuite arcade gratuite dans un Paris néon. Joue tout de suite dans ton navigateur, sur téléphone ou ordinateur. Rien à installer.">A free arcade car chase through a neon Paris. Play now in your browser, on phone or computer. No download.</p>
-    <a class="btn" href="play/" data-en="Play free" data-fr="Jouer gratuitement">Play free</a>
-    <div class="date" data-en="Official launch: Friday 8 January 2027" data-fr="Sortie officielle : vendredi 8 janvier 2027">Official launch: Friday 8 January 2027</div>
+<div class="hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/cover.jpg" aria-hidden="true">
+      <source src="assets/gameplay.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="badge"><span class="dot"></span><span data-en="Free in your browser · No download" data-fr="Gratuit dans le navigateur · Rien à installer">Free in your browser · No download</span></div>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <h1><span data-en="Rob the bank." data-fr="Braque la banque.">Rob the bank.</span><br><em data-en="Lose the cops." data-fr="Sème la police.">Lose the cops.</em></h1>
+      <p class="lead" data-en="An arcade car chase through a neon Paris. Five districts, five stars of police, one getaway car. Play now on your phone or computer." data-fr="Une course-poursuite arcade dans un Paris néon. Cinq quartiers, cinq étoiles de police, une voiture pour s'enfuir. Joue tout de suite sur téléphone ou ordinateur.">An arcade car chase through a neon Paris. Five districts, five stars of police, one getaway car. Play now on your phone or computer.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg pulse" href="play/" data-en="▶ Play free now" data-fr="▶ Jouer gratuitement">▶ Play free now</a>
+        <a class="btn btn-lg btn-ghost" href="#trailer" data-en="Watch gameplay" data-fr="Voir le jeu">Watch gameplay</a>
+      </div>
+      <div class="count" id="count">
+        <div class="lbl" data-en="Official launch: Friday 8 January 2027, 6 pm (Paris)" data-fr="Sortie officielle : vendredi 8 janvier 2027, 18 h (Paris)">Official launch: Friday 8 January 2027, 6 pm (Paris)</div>
+        <div class="cbox"><b id="cd-d">--</b><small data-en="days" data-fr="jours">days</small></div>
+        <div class="cbox"><b id="cd-h">--</b><small data-en="hours" data-fr="heures">hours</small></div>
+        <div class="cbox"><b id="cd-m">--</b><small data-en="min" data-fr="min">min</small></div>
+        <div class="cbox"><b id="cd-s">--</b><small data-en="sec" data-fr="sec">sec</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b>5</b><span data-en="districts" data-fr="quartiers">districts</span></div>
+    <div class="stat"><b>5★</b><span data-en="police manhunt" data-fr="chasse à l'homme">police manhunt</span></div>
+    <div class="stat"><b>7</b><span data-en="cars to upgrade" data-fr="voitures à améliorer">cars to upgrade</span></div>
+    <div class="stat"><b>9</b><span data-en="languages" data-fr="langues">languages</span></div>
+    <div class="stat"><b>0 €</b><span data-en="free, no download" data-fr="gratuit, sans installation">free, no download</span></div>
+  </div>
+
+  <section id="trailer" class="reveal">
+    <div class="kicker" data-en="Gameplay" data-fr="Le jeu">Gameplay</div>
+    <h2 data-en="Every run is a few minutes of chaos." data-fr="Chaque partie, c'est quelques minutes de chaos.">Every run is a few minutes of chaos.</h2>
+    <p class="sub" data-en="Crack the vault, jump in the car and drift through traffic while helicopters and armoured vans close in." data-fr="Ouvre le coffre, saute dans la voiture et dérape dans la circulation pendant que les hélicos et les fourgons blindés se rapprochent.">Crack the vault, jump in the car and drift through traffic while helicopters and armoured vans close in.</p>
+    <div class="vid">
+      <video autoplay muted loop playsinline preload="none" poster="assets/gameplay-poster.jpg" aria-label="Getaway Paris gameplay video" id="vid2">
+        <source src="assets/gameplay.mp4" type="video/mp4">
+      </video>
+    </div>
   </section>
 
-  <section class="shots">
-    <img src="assets/shot-1.jpg" alt="Gameplay: police chase in Getaway Paris" loading="lazy" width="1280" height="720">
-    <img src="assets/shot-2.jpg" alt="Gameplay: drifting through the streets" loading="lazy" width="1280" height="720">
-    <img src="assets/shot-3.jpg" alt="Gameplay: escaping the helicopter" loading="lazy" width="1280" height="720">
+  <section class="reveal">
+    <div class="kicker" data-en="Features" data-fr="Contenu">Features</div>
+    <h2 data-en="Built for one more run." data-fr="Fait pour rejouer encore.">Built for one more run.</h2>
+    <div class="feat">
+      <div class="card"><div class="ico">5</div><h3 data-en="Five districts" data-fr="Cinq quartiers">Five districts</h3><p data-en="Centre-Ville, Le Port, Les Hauteurs, Quartier d'Affaires and Les Jardins, each with shortcuts and secrets." data-fr="Centre-Ville, Le Port, Les Hauteurs, Quartier d'Affaires et Les Jardins, chacun avec ses raccourcis et ses secrets.">Centre-Ville, Le Port, Les Hauteurs, Quartier d'Affaires and Les Jardins, each with shortcuts and secrets.</p></div>
+      <div class="card"><div class="ico">★</div><h3 data-en="Chases that fight back" data-fr="Une police qui riposte">Chases that fight back</h3><p data-en="Roadblocks, spike strips, armoured vans and helicopters. Lure cops into crash traps and make them hit each other." data-fr="Barrages, herses, fourgons blindés et hélicoptères. Attire les flics dans des pièges et fais-les se percuter.">Roadblocks, spike strips, armoured vans and helicopters. Lure cops into crash traps and make them hit each other.</p></div>
+      <div class="card"><div class="ico">⏱</div><h3 data-en="Weekly Heist Run" data-fr="Heist Run chaque semaine">Weekly Heist Run</h3><p data-en="A new time trial every Monday. Race your own ghost car and beat your best time." data-fr="Un nouveau contre-la-montre chaque lundi. Bats ta propre voiture fantôme et ton meilleur temps.">A new time trial every Monday. Race your own ghost car and beat your best time.</p></div>
+      <div class="card"><div class="ico">⚙</div><h3 data-en="Garage and missions" data-fr="Garage et missions">Garage and missions</h3><p data-en="Bank jobs, races, daily missions, paint jobs and upgrades. And yes, a Baguette Launcher." data-fr="Braquages, courses, missions du jour, peintures et améliorations. Et oui, un lance-baguettes.">Bank jobs, races, daily missions, paint jobs and upgrades. And yes, a Baguette Launcher.</p></div>
+    </div>
   </section>
 
-  <section class="feat">
-    <div><h3 data-en="5 districts" data-fr="5 quartiers">5 districts</h3><p data-en="Centre-Ville, Le Port, Les Hauteurs, Quartier d'Affaires and Les Jardins, each with shortcuts and secrets." data-fr="Centre-Ville, Le Port, Les Hauteurs, Quartier d'Affaires et Les Jardins, chacun avec ses raccourcis et ses secrets.">Centre-Ville, Le Port, Les Hauteurs, Quartier d'Affaires and Les Jardins, each with shortcuts and secrets.</p></div>
-    <div><h3 data-en="Up to 5 stars" data-fr="Jusqu'à 5 étoiles">Up to 5 stars</h3><p data-en="Roadblocks, spike strips, armoured vans and helicopters. Make the cops crash into each other." data-fr="Barrages, herses, fourgons blindés et hélicoptères. Fais s'écraser les flics entre eux.">Roadblocks, spike strips, armoured vans and helicopters. Make the cops crash into each other.</p></div>
-    <div><h3 data-en="Weekly time trial" data-fr="Contre-la-montre hebdo">Weekly time trial</h3><p data-en="A new Heist Run every Monday. Race your own ghost car." data-fr="Un nouveau Heist Run chaque lundi. Bats ta propre voiture fantôme.">A new Heist Run every Monday. Race your own ghost car.</p></div>
-    <div><h3 data-en="Free, 9 languages" data-fr="Gratuit, 9 langues">Free, 9 languages</h3><p data-en="One-thumb controls on mobile, keyboard on computer. iPhone app coming later." data-fr="Une seule main sur mobile, clavier sur ordinateur. L'app iPhone arrive plus tard.">One-thumb controls on mobile, keyboard on computer. iPhone app coming later.</p></div>
+  <section class="reveal">
+    <div class="kicker" data-en="Screenshots" data-fr="Captures">Screenshots</div>
+    <h2 data-en="Neon Paris, after dark." data-fr="Paris néon, la nuit.">Neon Paris, after dark.</h2>
+    <div class="shots">
+      <figure><img src="assets/shot-1.jpg" alt="Police helicopters chasing the getaway car" loading="lazy" width="1280" height="720"></figure>
+      <figure><img src="assets/shot-2.jpg" alt="Getaway car racing down a Paris street at night" loading="lazy" width="1280" height="720"></figure>
+      <figure><img src="assets/shot-3.jpg" alt="Drifting past police cars at an intersection" loading="lazy" width="1280" height="720"></figure>
+    </div>
   </section>
 
-  <section class="keys" data-en-html="&lt;b&gt;Controls:&lt;/b&gt; arrows or W A S D to drive · Space boost · Shift drift · E item · R ram · P pause · On mobile: joystick and buttons" data-fr-html="&lt;b&gt;Commandes :&lt;/b&gt; flèches pour conduire · Espace turbo · Maj dérapage · E objet · R percuter · P pause · Sur mobile : joystick et boutons">
-    <b>Controls:</b> arrows or W A S D to drive · Space boost · Shift drift · E item · R ram · P pause · On mobile: joystick and buttons
+  <section class="reveal">
+    <div class="kicker" data-en="How to play" data-fr="Commandes">How to play</div>
+    <h2 data-en="Pick it up in seconds." data-fr="On comprend en quelques secondes.">Pick it up in seconds.</h2>
+    <div class="keys">
+      <div class="key"><kbd>← ↑ → ↓</kbd><span data-en="Drive" data-fr="Conduire">Drive</span></div>
+      <div class="key"><kbd data-en="Space" data-fr="Espace">Space</kbd><span data-en="Boost" data-fr="Turbo">Boost</span></div>
+      <div class="key"><kbd data-en="Shift" data-fr="Maj">Shift</kbd><span data-en="Drift" data-fr="Dérapage">Drift</span></div>
+      <div class="key"><kbd>E</kbd><span data-en="Use item" data-fr="Objet">Use item</span></div>
+      <div class="key"><kbd>R</kbd><span data-en="Ram" data-fr="Percuter">Ram</span></div>
+      <div class="key"><kbd data-en="Phone" data-fr="Téléphone">Phone</kbd><span data-en="Joystick and big buttons, one thumb" data-fr="Joystick et gros boutons, un seul pouce">Joystick and big buttons, one thumb</span></div>
+    </div>
   </section>
 
-  <footer>
+  <section class="final reveal">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <h2 data-en="Can you escape 5 stars?" data-fr="Tu peux échapper aux 5 étoiles ?">Can you escape 5 stars?</h2>
+    <p data-en="Free. No download. Works on phone and computer." data-fr="Gratuit. Rien à installer. Sur téléphone et ordinateur.">Free. No download. Works on phone and computer.</p>
+    <a class="btn btn-lg pulse" href="play/" data-en="▶ Play free now" data-fr="▶ Jouer gratuitement">▶ Play free now</a>
+    <div class="share">
+      <button class="btn btn-ghost" id="share" data-en="Share with a friend" data-fr="Partager à un pote">Share with a friend</button>
+      <a class="btn btn-ghost" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" id="tw" href="#" target="_blank" rel="noopener">X</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
     <div data-en="Made in Paris by Theo Aufray, solo developer." data-fr="Fait à Paris par Theo Aufray, développeur solo.">Made in Paris by Theo Aufray, solo developer.</div>
     <div><span data-en="Press and contact:" data-fr="Presse et contact :">Press and contact:</span> <a href="mailto:theoaufray@gmail.com">theoaufray@gmail.com</a> · <a href="aide/" data-en="Help and privacy" data-fr="Aide et confidentialité">Help and privacy</a></div>
-  </footer>
-</div>
+  </div>
+</footer>
+
 <script>
 (function(){
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+
+  var URL_SITE='https://theoclaudeskills.github.io/getaway-paris-site/';
   var btn=document.getElementById('lang');
-  var start=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
-  try{var s=localStorage.getItem('gp-lang');if(s)start=s;}catch(e){}
-  function set(l){
-    document.documentElement.lang=l;
+  var cur=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
+  try{var s=localStorage.getItem('gp-lang');if(s==='fr'||s==='en')cur=s;}catch(e){}
+  var shareText={en:'Rob banks and lose the cops in a neon Paris. Free in your browser:',fr:'Braque des banques et sème la police dans un Paris néon. Gratuit dans le navigateur :'};
+  function setLang(l){
+    cur=l;document.documentElement.lang=l;
     document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+l);});
-    document.querySelectorAll('[data-en-html]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l+'-html');});
-    btn.textContent=l==='fr'?'English':'Français';
-    btn.setAttribute('data-cur',l);
+    btn.textContent=l==='fr'?'EN':'FR';
+    var t=encodeURIComponent(shareText[l]+' '+URL_SITE);
+    document.getElementById('wa').href='https://wa.me/?text='+t;
+    document.getElementById('tw').href='https://x.com/intent/post?text='+t;
     try{localStorage.setItem('gp-lang',l);}catch(e){}
+    tick();
   }
-  btn.addEventListener('click',function(){set(btn.getAttribute('data-cur')==='fr'?'en':'fr');});
-  set(start);
+  btn.addEventListener('click',function(){setLang(cur==='fr'?'en':'fr');});
+
+  // countdown to 8 Jan 2027 18:00 Paris (17:00 UTC)
+  var launch=Date.UTC(2027,0,8,17,0,0);
+  var box=document.getElementById('count');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var d=launch-Date.now();
+    if(d<=0){
+      box.innerHTML='<div class="lbl" style="color:#ffd166;font-weight:800;font-size:18px">'+(cur==='fr'?'Disponible maintenant, joue gratuitement !':'Out now. Play free!')+'</div>';
+      return false;
+    }
+    var s=Math.floor(d/1000);
+    var dd=document.getElementById('cd-d');if(!dd)return false;
+    dd.textContent=Math.floor(s/86400);
+    document.getElementById('cd-h').textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById('cd-m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('cd-s').textContent=pad(s%60);
+    return true;
+  }
+  setLang(cur);
+  var iv=setInterval(function(){if(!tick())clearInterval(iv);},1000);
+
+  // solid header after scrolling
+  var top=document.getElementById('top');
+  function onScroll(){top.classList.toggle('solid',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // load second video only when visible
+  var v2=document.getElementById('vid2');
+  if(v2&&'IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v2.preload='auto';var p=v2.play();if(p&&p.catch)p.catch(function(){});vo.disconnect();}});});
+    vo.observe(v2);
+  }
+
+  // native share, else copy link
+  document.getElementById('share').addEventListener('click',function(){
+    var b=this;
+    if(navigator.share){navigator.share({title:'Getaway Paris',text:shareText[cur],url:URL_SITE}).catch(function(){});return;}
+    if(navigator.clipboard){navigator.clipboard.writeText(URL_SITE).then(function(){b.textContent=cur==='fr'?'Lien copié !':'Link copied!';});}
+  });
 })();
 </script>
 </body>
