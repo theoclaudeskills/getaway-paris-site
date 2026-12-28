@@ -381,7 +381,7 @@ let AC=null,master,engO,engO2,engG,engF,sirG,heliG,noiseBuf,nextStep=0,stepN=0;
 function initAudio(){
   if(AC){if(AC.state==='suspended')AC.resume();return;}
   try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
-  master=AC.createGain();master.gain.value=S.mute?0:0.7;mFilt=AC.createBiquadFilter();mFilt.type='lowpass';mFilt.frequency.value=20000;master.connect(mFilt);mFilt.connect(AC.destination);
+  master=AC.createGain();master.gain.value=(S.mute||window.__cgMute)?0:0.7;mFilt=AC.createBiquadFilter();mFilt.type='lowpass';mFilt.frequency.value=20000;master.connect(mFilt);mFilt.connect(AC.destination);
   noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   engO=AC.createOscillator();engO.type='sawtooth';engO2=AC.createOscillator();engO2.type='square';
   engF=AC.createBiquadFilter();engF.type='lowpass';engF.frequency.value=500;engG=AC.createGain();engG.gain.value=0;
@@ -392,7 +392,14 @@ function initAudio(){
   const ha=AC.createGain();ha.gain.value=0.5;const hl=AC.createOscillator();hl.type='square';hl.frequency.value=13;const hlg=AC.createGain();hlg.gain.value=0.5;
   hl.connect(hlg);hlg.connect(ha.gain);heliG=AC.createGain();heliG.gain.value=0;hs.connect(hf);hf.connect(ha);ha.connect(heliG);heliG.connect(master);hs.start();hl.start();
 }
-function setMute(m){S.mute=m;save();if(AC&&master)master.gain.value=m?0:0.7;}
+function setMute(m){S.mute=m;save();if(AC&&master)master.gain.value=(m||window.__cgMute)?0:0.7;}
+/* CrazyGames SDK: mute when the platform asks. Loads only on CrazyGames, so the game runs as before everywhere else. */
+window.__cgMute=false;
+function cgApplyMute(v){window.__cgMute=!!v;if(AC&&master)master.gain.value=(S.mute||window.__cgMute)?0:0.7;}
+(function(){try{if(!/(^|\.)crazygames\.|useLocalSdk=true/.test(location.hostname+' '+location.search))return;
+  const el=document.createElement('script');el.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';el.async=true;
+  el.onload=function(){const C=window.CrazyGames&&window.CrazyGames.SDK;if(!C)return;C.init().then(function(){if(C.environment!=='crazygames'&&C.environment!=='local')return;const g=C.game;if(!g)return;cgApplyMute(g.settings&&g.settings.muteAudio);g.addSettingsChangeListener(function(st){cgApplyMute(st&&st.muteAudio);});}).catch(function(){});};
+  document.head.appendChild(el);}catch(e){}})();
 function sfxTone(f,dur,vol,type,slide,at){if(!AC||S.mute)return;const t=at||AC.currentTime;const o=AC.createOscillator();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);}
 function sfxNoise(dur,vol,freq,ft,at){if(!AC||S.mute)return;const t=at||AC.currentTime;const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type=ft||'lowpass';f.frequency.value=freq||1000;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+dur+0.05);}
 const SND={},SNDF={crash1:'mp3',crash2:'mp3',crash3:'mp3',boom:'mp3',cash1:'mp3',cash2:'mp3',chips:'mp3',pickup:'mp3',click:'mp3',level:'mp3',fail:'mp3',whoosh1:'mp3',whoosh2:'mp3',rev:'mp3',glass:'mp3',escape:'mp3',vault:'mp3',clunk:'mp3',coin1:'mp3',coin2:'mp3',coin3:'mp3',coin4:'mp3',engine:'wav',heli:'wav',skid:'wav',alarm:'wav'};let sndTried=false,loops=null;
@@ -535,7 +542,7 @@ const SPOT=110;
 
 /* ================= INPUT ================= */
 const K={};
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=true;if(state==='play'&&!e.repeat){if(k==='e'&&item)useItem();if(k==='r')doRam();if(k==='q'){const sa=swapAction();if(sa)sa.fn();}}if(k===' '||k.startsWith('arrow'))e.preventDefault();
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=true;if(state==='play'&&!e.repeat){if(k==='e'&&item)useItem();if(k==='r')doRam();if(k==='f'){const sa=swapAction();if(sa)sa.fn();}}if(k===' '||k.startsWith('arrow'))e.preventDefault();
   if(k==='escape'||k==='p'){if(state==='play')openPause();else if(state==='pause')state='play';}
   if(state==='title'&&k==='enter')startGame();if(state==='busted'&&k==='enter'&&stateT>0.8)state='play';});
 window.addEventListener('keyup',e=>{K[e.key.toLowerCase()]=false;});
@@ -771,7 +778,7 @@ function updFly(h){
   else if(f.phase==='air'){
     let ix=0,iy=0;
     if(joy.id!==null){const m=Math.min(1,Math.hypot(joy.dx,joy.dy)/60);if(m>0.15){ix=joy.dx/60;iy=joy.dy/60;const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l;}}}
-    if(K.arrowup||K.w)iy=-1;if(K.arrowdown||K.s)iy=1;if(K.arrowleft||K.a)ix=-1;if(K.arrowright||K.d)ix=1;
+    if(K.arrowup||K.w||K.z)iy=-1;if(K.arrowdown||K.s)iy=1;if(K.arrowleft||K.a||K.q)ix=-1;if(K.arrowright||K.d)ix=1;
     const bst=(boostId!==null||K[' '])&&nitro>0.02;boosting=bst;if(bst)nitro=Math.max(0,nitro-h*ST.drain);else nitro=Math.min(1,nitro+h*ST.regen);
     const vmax=bst?760:520,txv=ix*vmax,tyv=iy*vmax;
     f.vx+=(txv-f.vx)*Math.min(1,h*2.2);f.vy+=(tyv-f.vy)*Math.min(1,h*2.2);
@@ -885,7 +892,7 @@ function update(h){
     if(Math.abs(df)>2.0){uturn=true;if(!player.uDir)player.uDir=df>=0?1:-1;st=player.uDir;thr=player.fwd>220?0:0.6*m;}
     else{if(Math.abs(df)<1.5)player.uDir=0;else if(player.uDir)st=player.uDir;thr=m*(Math.abs(df)>1.0?0.75:1);carve=assistOn()&&Math.abs(df)>0.6;}}}
   else player.uDir=0;
-  if(K.arrowup||K.w)thr=1;if(K.arrowdown||K.s)thr=-0.8;if(K.arrowleft||K.a)st=-1;if(K.arrowright||K.d)st=1;
+  if(K.arrowup||K.w||K.z)thr=1;if(K.arrowdown||K.s)thr=-0.8;if(K.arrowleft||K.a||K.q)st=-1;if(K.arrowright||K.d)st=1;
   if(brakeId!==null&&!fly){carve=false;uturn=false;thr=player.fwd>20?-1.2:-0.85;if(joy.id!==null&&joy.ta!==undefined&&joy.m>0&&player.fwd<-5){const dfr=angDiff(joy.ta,player.a+Math.PI);st=clamp(-dfr*2,-1,1);}}
   player.steer+=(st-player.steer)*Math.min(1,h*(uturn?10:[3.5,4.5,6.5][S.set.sens]));
   const hb=(hbId!==null||K.shift)&&!(player.air>0);if(hb&&thr>0)thr=Math.max(thr,0.9);
